@@ -16,7 +16,7 @@ source_re='^https://[A-Za-z0-9.-]+(:[0-9]+)?(/[A-Za-z0-9._-]+)*/?$'
 
 resolve() {
   local key="$1" input="$2" default="$3" re="$4" what="$5" value
-  local pattern="^org\.opencontainers\.image\.${key}="
+  local pattern="^[[:space:]]*org\.opencontainers\.image\.${key}="
   if [ -n "$input" ]; then
     value="$input"
   elif grep -qE "$pattern" <<< "$labels"; then

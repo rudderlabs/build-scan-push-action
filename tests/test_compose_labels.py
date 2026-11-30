@@ -54,6 +54,24 @@ class ComposeLabelsTest(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertEqual(labels.splitlines(), ["team=x", REV + INPUT_SHA, SRC + RUN_SOURCE])
 
+    def test_indented_caller_labels_are_kept_when_inputs_are_empty(self):
+        code, labels, _ = run(f"team=x\n  {REV}{CALLER_SHA}\n\t{SRC}https://example.com/fork")
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            labels.splitlines(), ["team=x", "  " + REV + CALLER_SHA, "\t" + SRC + "https://example.com/fork"]
+        )
+
+    def test_inputs_override_indented_caller_labels(self):
+        code, labels, _ = run(
+            f"  {REV}{CALLER_SHA}\n\t{SRC}https://example.com/fork\nteam=x",
+            revision=INPUT_SHA,
+            source="https://example.com/input",
+        )
+        self.assertEqual(code, 0)
+        self.assertEqual(
+            labels.splitlines(), ["team=x", REV + INPUT_SHA, SRC + "https://example.com/input"]
+        )
+
     def test_caller_revision_only_keeps_default_source(self):
         code, labels, _ = run(f"{REV}{CALLER_SHA}")
         self.assertEqual(code, 0)
