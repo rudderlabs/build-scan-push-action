@@ -163,7 +163,7 @@ runs:
 
     - name: Install TruffleHog
       shell: bash
-      run: |
+      run: |  # zizmor: ignore[github-env] appends constant $RUNNER_TEMP/trufflehog path
         TRUFFLEHOG_VERSION="3.99.2"
         # The version and both checksums change together. Copy the sums from trufflehog_<version>_checksums.txt on the release.
         case "$TRUFFLEHOG_ARCH" in
