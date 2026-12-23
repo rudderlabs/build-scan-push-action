@@ -32,7 +32,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m unittest discover -s tests
 ```
 
-CI runs `.github/workflows/test.yml` on each pull request. The `unit` job runs these tests. The `action` job runs the action on `tests/fixtures/image`. Then `tests/check-trufflehog-install.sh` fails if the action left any file in the checkout, ignored files included, or if `trufflehog` on PATH is not the copy in `$RUNNER_TEMP`. Then `tests/check-trufflehog-checksum.sh` runs the install step twice: as committed it must pass, and with a wrong sha256 it must fail before extraction.
+CI runs `.github/workflows/test.yml` on each pull request. The `unit` job runs these tests. The `action` job runs the action on `tests/fixtures/image`. Then `tests/check-trufflehog-install.sh` fails if the action left any file in the checkout, ignored files included, if `$RUNNER_TEMP/trufflehog/trufflehog` is not executable, or if it was exported onto the caller's `PATH`. Then `tests/check-trufflehog-checksum.sh` runs the install step twice: as committed it must pass, and with a wrong sha256 it must fail before extraction.
 
 ## Releases
 
