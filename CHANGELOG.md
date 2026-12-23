@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.1](https://github.com/rudderlabs/build-scan-push-action/compare/v2.5.0...v2.5.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **scan:** pass trufflehog PATH only to scan step instead of GITHUB_PATH ([#83](https://github.com/rudderlabs/build-scan-push-action/issues/83)) ([cc84165](https://github.com/rudderlabs/build-scan-push-action/commit/cc84165f3f932ae6162e5028ec55768ef4e6ddd4))
+
 ## [2.5.0](https://github.com/rudderlabs/build-scan-push-action/compare/v2.4.0...v2.5.0) (2026-11-28)
 
 
