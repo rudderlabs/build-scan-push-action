@@ -178,13 +178,12 @@ runs:
         echo "${TRUFFLEHOG_SHA256}  $TRUFFLEHOG_DIR/trufflehog.tar.gz" | sha256sum -c -
         tar -xzf "$TRUFFLEHOG_DIR/trufflehog.tar.gz" -C "$TRUFFLEHOG_DIR"
         chmod +x "$TRUFFLEHOG_DIR/trufflehog"
-        echo "$TRUFFLEHOG_DIR" >> "$GITHUB_PATH"
 
     - name: Scan docker image with TruffleHog
       id: scan-docker-image
       shell: bash
       run: |
-        python $GITHUB_ACTION_PATH/docker-image-scanner.py --image ${{ runner.temp }}/local-docker-image.tar
+        PATH="${RUNNER_TEMP}/trufflehog:${PATH}" python "$GITHUB_ACTION_PATH/docker-image-scanner.py" --image "${RUNNER_TEMP}/local-docker-image.tar"
 
     - name: Build and push
       id: build-and-push

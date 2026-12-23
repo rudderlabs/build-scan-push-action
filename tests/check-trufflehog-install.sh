@@ -10,10 +10,13 @@ if [[ -n "$changes" ]]; then
 fi
 
 expected="${RUNNER_TEMP}/trufflehog/trufflehog"
-actual="$(command -v trufflehog || true)"
-if [[ "$actual" != "$expected" ]]; then
-  echo "trufflehog on PATH is '${actual}', expected '${expected}'" >&2
+if [[ ! -x "$expected" ]]; then
+  echo "expected executable trufflehog at '${expected}'" >&2
+  exit 1
+fi
+if [[ "$(command -v trufflehog || true)" == "$expected" ]]; then
+  echo "trufflehog should not be exported to caller PATH" >&2
   exit 1
 fi
 
-trufflehog --version
+"$expected" --version
